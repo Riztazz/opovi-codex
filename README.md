@@ -25,13 +25,20 @@ Codex plugins have no settings of their own, so the token reaches Codex from an 
      echo 'export OPOVI_TOKEN="<your-token>"' >> ~/.bashrc && source ~/.bashrc
      ```
 
-3. Add the server from `config.toml.example` to `~/.codex/config.toml`, replacing `<your Opovi install>` with your
-   Opovi address (such as `opovi.example.com`, with no trailing slash before `/api`):
+3. Add the server from `config.toml.example` to `~/.codex/config.toml`. It points at the hosted install,
+   `https://opovi.app`:
 
    ```toml
    [mcp_servers.opovi]
-   url = "https://<your Opovi install>/api/plugins/ai-handoff/mcp"
+   url = "https://opovi.app/api/plugins/ai-handoff/mcp"
    bearer_token_env_var = "OPOVI_TOKEN"
+   ```
+
+   If you run your own Opovi install, put its address in place of `https://opovi.app`, with no trailing slash before
+   `/api`:
+
+   ```toml
+   url = "https://<your install>/api/plugins/ai-handoff/mcp"
    ```
 
    `bearer_token_env_var` sends `Authorization: Bearer <token>` from `OPOVI_TOKEN` on every MCP call. (If your setup
