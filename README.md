@@ -47,8 +47,8 @@ Codex plugins have no settings of their own, so the token reaches Codex from an 
 4. Install the plugin from https://github.com/Riztazz/opovi-codex (or copy `skills/fetch-list`, `skills/fetch-single`, and `skills/fetch-all`
    into `~/.agents/skills/`).
 
-Then, in Opovi, open the world's Agent connection panel and save the world's harness for Codex into a folder of its
-own. Open Codex in that folder and invoke a skill.
+Then open Codex in any folder and invoke a skill. No folder is saved from Opovi: the world's role and skills are read
+from the server with `read_harness`, and a world's skills no longer register as native skills in a folder.
 
 To update: pull the latest `opovi-codex` repository and start Codex again. An Opovi server that needs a newer plugin
 says so on the first claim (`ai-handoff.kit-outdated`).
@@ -63,13 +63,13 @@ inside Codex.
 
 | Skill | What Codex does |
 |---|---|
-| `$fetch-list` | Shows this world's open issues, numbered oldest first. Serves none. |
+| `$fetch-list [world]` | Shows your open issues of every world, or of the one world named, numbered oldest first. Serves none. |
 | `$fetch-single <id or number>` | Serves one issue, by id or by its number in the list. With none, the oldest open one. |
-| `$fetch-all` | Serves every open issue, oldest first, one proposal each, then ends the turn. |
+| `$fetch-all [world]` | Serves every open issue of every world, or of the one world named, oldest first, one proposal each, then ends the turn. |
 
 Arguments to `$fetch-single` are written directly after `$fetch-single` in your message (for example `$fetch-single 2`).
-Each proposal waits in Opovi until you accept it. A folder with no `opovi.json` gets the steps to save one, and a
-folder whose harness is older than the world's gets the panel's address, with nothing claimed.
+Each proposal waits in Opovi until you accept it. An Opovi server older than the plugin answers
+`ai-handoff.harness-stale`, and the command tells you to update the server, with nothing claimed.
 
 ## Layout
 
@@ -82,13 +82,13 @@ skills/fetch-all/SKILL.md
 KIT_VERSION                       the kit version these skills came from, sent to claim as kitVersion
 ```
 
-Reading the world folder (`opovi.json`, `roles/<role id>.md`, `.agents/skills/<name>/SKILL.md`) uses Codex's workspace
-file tools. The skills instruct Codex never to run shell commands or edit files while serving issues.
+The skills read nothing on your PC: the world's harness comes from the server with `read_harness`. They instruct Codex
+never to run shell commands or edit files while serving issues.
 
 ## What it may do
 
-- It calls six Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `read_map_format`,
-  `read_map`, `submit_proposal`.
+- It calls seven Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `read_harness`,
+  `read_map_format`, `read_map`, `submit_proposal`.
 - It holds no hook and no script.
 - It reads only the issues of the token's own person, and changes nothing until that person accepts a proposal.
 
