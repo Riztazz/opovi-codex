@@ -87,7 +87,8 @@ file tools. The skills instruct Codex never to run shell commands or edit files 
 
 ## What it may do
 
-- It calls four Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `submit_proposal`.
+- It calls six Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `read_map_format`,
+  `read_map`, `submit_proposal`.
 - It holds no hook and no script.
 - It reads only the issues of the token's own person, and changes nothing until that person accepts a proposal.
 
