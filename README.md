@@ -87,8 +87,8 @@ never to run shell commands or edit files while serving issues.
 
 ## What it may do
 
-- It calls eight Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `read_harness`,
-  `read_map_format`, `read_map`, `read_pictures`, `submit_proposal`.
+- It calls ten Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `read_harness`,
+  `read_map_format`, `read_map`, `read_pictures`, `submit_proposal`, `end_round`, `stop`.
 - It holds no hook and no script.
 - It reads only the issues of the token's own person, and changes nothing until that person accepts a proposal.
 
